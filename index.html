@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Kasir - Toko Buku Novel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#86198f">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="38" height="38" rx="12" fill="url(#g1)"/>
+              <path d="M11 26V14l7 6-7 6Z" fill="#fff"/>
+              <path d="M20 26V14l7 6-7 6Z" fill="#fff" opacity="0.85"/>
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="38" y2="38">
+                  <stop stop-color="#ec4899"/>
+                  <stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Mini Kasir</h1>
+            <small>Toko Buku Novel</small>
+          </div>
+        </div>
+        <nav class="menu">
+          <button type="button" class="menu-item active" data-target="page-beranda">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <span>Beranda</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-kasir">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </span>
+            <span>Kasir</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-buku">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <span>Buku</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-pelanggan">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span>Pelanggan</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-kasbon">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>
+            </span>
+            <span>Kasbon</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-pengeluaran">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+            <span>Pengeluaran</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-transaksi">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <span>Transaksi</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-laporan">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <span>Laporan</span>
+          </button>
+          <button type="button" class="menu-item" data-target="page-pengaturan">
+            <span class="m-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.07 4.93l-4.24-4.24M6.34 6.34L2.1 2.1"/></svg>
+            </span>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="footer-actions">
+            <button class="icon-btn" onclick="toggleDarkMode()" title="Tema">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </button>
+            <button class="icon-btn" onclick="exportData()" title="Backup">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+            <button class="icon-btn" onclick="document.getElementById('import-file').click()" title="Restore">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </button>
+            <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importData(event)">
+
+          </div>
+          <span class="version">v2.1</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar" id="app-topbar">
+          <div>
+            <h2 id="page-title">Beranda</h2>
+            <p class="topbar-sub" id="page-subtitle">Ringkasan toko buku novelmu</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="pill" id="clock" title="Waktu sekarang"></span>
+            <span class="pill" id="operator-pill" title="Operator">Kasir</span>
+          </div>
+        </header>
+
+        <section class="page" id="page-beranda">
+        <div class="stats-grid">
+          <div class="stat-card stat-pink" onclick="navigateTo('page-buku')" style="cursor:pointer;">
+            <div>
+              <small>Total Stok Buku</small>
+              <h3 id="stat-stok">0</h3>
+            </div>
+            <span class="stat-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+          </div>
+          <div class="stat-card stat-amber" onclick="navigateTo('page-transaksi')" style="cursor:pointer;">
+            <div>
+              <small>Transaksi Hari Ini</small>
+              <h3 id="stat-transaksi">0</h3>
+            </div>
+            <span class="stat-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </span>
+          </div>
+          <div class="stat-card stat-emerald">
+            <div>
+              <small>Pendapatan Hari Ini</small>
+              <h3 id="stat-pendapatan">Rp0</h3>
+            </div>
+            <span class="stat-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div id="low-stock-alert" class="alert alert-warning" style="display:none;margin-bottom:14px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span id="low-stock-text"></span>
+        </div>
+
+        <div class="card hero">
+          <div class="hero-text">
+            <div class="hero-badge">✨ Baru</div>
+            <h2>Kelola Toko Buku Lebih Mudah</h2>
+            <p class="muted">Tampil simpel, fungsional, dan efisien untuk operasional sehari-hari. Semua data tersimpan aman di perangkatmu.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="navigateTo('page-kasir')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Buka Kasir
+              </button>
+              <button class="btn btn-secondary" onclick="navigateTo('page-buku')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Lihat Buku
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card-1">
+              <div class="hero-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;">Real-time</div>
+                <div style="color:#fce7f3;font-size:12px;">Update instan</div>
+              </div>
+            </div>
+            <div class="hero-card-2">
+              <div class="hero-card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;color:#fff;">Aman</div>
+                <div style="color:#fce7f3;font-size:12px;">Data lokal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-kasir">
+        <div class="card">
+          <div class="card-title">
+            <h2>
+              <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Kasir
+            </h2>
+            <span class="badge" id="cart-badge" style="display:none;">0</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="label">Pilih Buku</label>
+              <select id="select-produk" class="select-input">
+                <option value="">-- Pilih Buku --</option>
+              </select>
+              <div id="product-detail" class="product-detail"></div>
+              <button type="button" class="btn btn-primary btn-block" onclick="addToCart()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Tambah ke Keranjang
+              </button>
+              <label class="label" style="margin-top:14px;">Pilih Buku (Klik untuk tambah)</label>
+              <div id="kasir-book-grid" class="book-grid" style="max-height:320px;overflow-y:auto;"></div>
+              <label class="label" style="margin-top:10px;">Pelanggan (Opsional)</label>
+              <select id="select-pelanggan" class="select-input">
+                <option value="">-- Tanpa Pelanggan --</option>
+              </select>
+            </div>
+            <div class="cart-panel">
+              <div class="cart-header">
+                <h3>Keranjang Belanja</h3>
+                <button class="btn btn-sm btn-ghost" onclick="clearCart()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  Hapus
+                </button>
+              </div>
+              <div id="cart-items" class="cart-items"></div>
+              <div style="display:grid;gap:8px;margin-top:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <label class="label" style="margin:0;">Diskon (Rp)</label>
+                  <input type="number" id="inp-diskon" class="input" value="0" min="0" style="width:140px;margin:0;padding:10px 12px;" oninput="updateDiskon()">
+                </div>
+                <div class="setting-row">
+                  <span>Termasuk PPN (11%)</span>
+                  <input type="checkbox" id="inp-ppn" class="toggle" onchange="renderCart()">
+                </div>
+              </div>
+              <div class="cart-footer">
+                <div class="cart-total">
+                  <span>Total</span>
+                  <strong id="cart-total">Rp0</strong>
+                </div>
+                <button type="button" class="btn btn-primary btn-block" onclick="prosesTransaksi()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  Bayar Sekarang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-buku">
+        <div class="card">
+          <div class="card-title">
+            <h2>
+              <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Koleksi Buku
+            </h2>
+            <button class="btn btn-sm btn-primary" onclick="showTambahBuku()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah
+            </button>
+          </div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-buku" class="input" placeholder="Cari judul atau penulis..." oninput="renderBuku()">
+          </div>
+          <div id="buku-list" class="book-grid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-pelanggan">
+        <div class="card">
+          <div class="card-title">
+            <h2>
+              <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Data Pelanggan
+            </h2>
+            <button class="btn btn-sm btn-primary" onclick="showTambahPelanggan()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah
+            </button>
+          </div>
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-pelanggan" class="input" placeholder="Cari nama atau telepon..." oninput="renderPelanggan()">
+          </div>
+          <div id="pelanggan-list" class="list-container"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-kasbon">
+        <div class="card">
+          <div class="card-title">
+            <h2>
+              <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></svg>
+              Kasbon
+            </h2>
+            <button class="btn btn-sm btn-primary" onclick="showTambahKasbon()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah
+            </button>
+          </div>
+          <div id="kasbon-summary" class="summary-grid" style="margin-bottom:14px;"></div>
+          <div id="kasbon-list" class="list-container"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-pengeluaran">
+        <div class="card">
+          <div class="card-title">
+            <h2>
+              <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Pengeluaran
+            </h2>
+            <button class="btn btn-sm btn-primary" onclick="showTambahPengeluaran()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah
+            </button>
+          </div>
+          <div id="pengeluaran-summary" class="summary-grid" style="margin-bottom:14px;"></div>
+          <div id="pengeluaran-list" class="list-container"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-transaksi">
+        <div class="card">
+          <div class="card-title">
+            <h2>
+              <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Riwayat Transaksi
+            </h2>
+            <button class="btn btn-sm btn-secondary" onclick="clearAllTransactions()">Reset</button>
+          </div>
+          <div class="filter-row">
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="date" id="tx-mulai" class="input" onchange="renderTransaksi()">
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="date" id="tx-sampai" class="input" onchange="renderTransaksi()">
+            </div>
+          </div>
+          <div id="transaksi-list" class="list-container"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-laporan">
+        <div class="card">
+          <h2>
+            <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Laporan Penjualan
+          </h2>
+          <div class="filter-row">
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="date" id="tanggal-mulai" class="input" onchange="renderLaporan()">
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input type="date" id="tanggal-sampai" class="input" onchange="renderLaporan()">
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-header">
+                <span class="summary-dot summary-dot-pink"></span>
+                <small>Pendapatan</small>
+              </div>
+              <strong id="lsum-pendapatan">Rp0</strong>
+            </div>
+            <div class="summary-card">
+              <div class="summary-header">
+                <span class="summary-dot summary-dot-purple"></span>
+                <small>Keuntungan</small>
+              </div>
+              <strong id="lsum-keuntungan">Rp0</strong>
+            </div>
+            <div class="summary-card">
+              <div class="summary-header">
+                <span class="summary-dot summary-dot-green"></span>
+                <small>Transaksi</small>
+              </div>
+              <strong id="lsum-transaksi">0</strong>
+            </div>
+          </div>
+          <div id="laporan-list" class="list-container"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-pengaturan">
+        <div class="card">
+          <h2>
+            <svg class="title-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86198f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.07 4.93l-4.24-4.24M6.34 6.34L2.1 2.1"/></svg>
+            Pengaturan
+          </h2>
+          <div class="settings-group">
+            <h3 class="settings-title">Informasi Toko</h3>
+            <label class="label">Nama Toko</label>
+            <input type="text" id="set-nama" class="input" placeholder="Nama Toko">
+            <label class="label">Alamat</label>
+            <input type="text" id="set-alamat" class="input" placeholder="Alamat">
+            <label class="label">No. Telepon</label>
+            <input type="text" id="set-telepon" class="input" placeholder="0812-3456-7890">
+          </div>
+          <div class="settings-group">
+            <h3 class="settings-title">Struk</h3>
+            <label class="label">Header Struk</label>
+            <input type="text" id="set-struk" class="input" placeholder="Terima kasih telah berbelanja">
+            <div class="setting-row">
+              <span>Termasuk Pajak (PPN 11%)</span>
+              <input type="checkbox" id="set-ppn" class="toggle">
+            </div>
+          </div>
+          <div class="settings-group">
+            <h3 class="settings-title">Karyawan</h3>
+            <label class="label">Nama Operator/Kasir</label>
+            <input type="text" id="set-operator" class="input" placeholder="Nama Kasir">
+          </div>
+          <button class="btn btn-primary btn-block" onclick="simpanPengaturan()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Simpan Pengaturan
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay" style="display:none;"><div class="modal-sheet" id="modal-sheet"></div></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/kasir.js"></script>
+  <script src="js/expose.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
